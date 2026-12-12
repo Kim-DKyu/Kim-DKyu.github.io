@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dongkyu Kim</title>
+  <meta name="description" content="Dongkyu Kim, researcher at Gnewsoft working on hyperspectral foundation models and lightweight vision models through knowledge distillation and quantization.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%231f5f5b'/></svg>">
+</head>
+<body>
+<main>
+  <div class="flow">
+    <section id="about" class="band">
+      <h2><span>About me</span></h2>
+      <p class="lede">I received my M.S. in Artificial Intelligence from Ajou University, where I worked on vision architectures, knowledge distillation for lightweight models, and vision-language models.</p>
+      <p class="scope">I am now a researcher at Gnewsoft, building a platform that adapts hyperspectral foundation models to new tasks by training only a small task head. I particularly enjoy research that makes large models small enough to run where the data is actually captured.</p>
+      <h3 class="topics-head">Research interests</h3>
+      <ul class="topics">
+        <li>Hyperspectral foundation models and transfer learning</li>
+        <li>All-in-one hyperspectral image restoration</li>
+        <li>Label quality and data curation with pretrained embeddings</li>
+        <li>Efficient vision models: knowledge distillation and quantization</li>
+      </ul>
+    </section>
+
+    <section id="publications" class="band">
+      <h2><span>Publications</span></h2>
+      <div class="year-group">
+        <ol class="works">
+          <li class="work">
+            <div>
+              <h3>Knowledge Distillation with Lightweight Peer Branches for Learning Diverse Representations</h3>
+              <p class="abstract">Online distillation adds peer branches to a network so that their combined predictions can act as its own teacher. Cloning backbone stages for these peers adds many parameters, and the peers end up learning the same representation. DLPB uses lightweight peer branches that each learn a different representation, giving the backbone a more diverse teacher at no extra inference cost.</p>
+              <p class="byline"><strong>Dongkyu Kim</strong><sup>*</sup>, Soohyun Pyo<sup>*</sup>, Junhyeong Go, Jongbin Ryu</p>
+              <p class="imprint"><span class="where">Scientific Reports</span><span class="state">accepted, Oct 2026</span><span class="state">* equal contribution</span><a href="https://github.com/Kim-DKyu/DLPB" target="_blank" rel="noopener">code</a></p>
+            </div>
+          </li>
+          <li class="work">
+            <div>
+              <h3>Tuning Is Not Enough Without Class-Specific Freedom: Learnable Class Tokens for Generalizable Prompt Tuning of Vision-Language Models</h3>
+              <p class="abstract">Prompt tuning adapts vision-language models such as CLIP to new tasks, but gains on the classes seen in training often cost accuracy on unseen ones. Existing prompts share one learnable context across all classes, leaving only the fixed class name to tell similar classes apart. This work keeps the original prompt and adds a second one in which each class has its own learnable tokens in place of its name. Because both prompts share the same context, what these tokens learn also carries over to unseen classes, improving both base and novel accuracy across four prompt tuning methods on 11 datasets.</p>
+              <p class="byline">Soohyun Pyo<sup>*</sup>, <strong>Dongkyu Kim</strong><sup>*</sup>, Gyuseong Nam, Jongbin Ryu</p>
+              <p class="imprint"><span class="where">Scientific Reports</span><span class="state">under review</span><span class="state">* equal contribution</span></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="projects" class="band">
+      <h2><span>Projects</span></h2>
+      <ul class="docket">
+        <li>
+          <span class="subject">Hyperspectral analysis platform <span class="term">Jun – Dec 2026</span></span>
+          <p>A no-code platform that lets anyone transfer our pretrained hyperspectral foundation models to their own data across eight tasks, training only a light head on the frozen backbone. I built its data and label-quality layer: ENVI-native ingestion, label suggestion, and mislabel checks.</p>
+        </li>
+        <li>
+          <span class="subject">Foundation model PoCs <span class="term">Jul – Oct 2026</span></span>
+          <ul class="sub">
+            <li>
+              <span class="sub-title">Chili-powder grade classification</span><span class="client">Korea Food Research Institute</span>
+              <p>Found that the data collected on different field days differed in distribution. Band-wise normalization, larger pixel sampling, and validation-based model selection raised cross-day accuracy from 88% to 96.4%, above the 95% goal.</p>
+            </li>
+            <li>
+              <span class="sub-title">Foreign-object detection in dermal filler</span><span class="client">JETEMA</span>
+              <p>Collected and cleaned 35 samples myself, eight types of defective filler plus normal ones, on our SWIR hyperspectral camera (Ozray HSI-SW320). Considering the water-rich gel properties of the filler, I imaged it with backlight transmission and analyzed and visualized its spectra in the 900&ndash;1300&nbsp;nm range.</p>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <span class="subject">Medical imaging projects <span class="term">Aug – Dec 2023</span></span>
+          <ul class="sub">
+            <li>
+              <span class="sub-title">Muscle-mass estimation from abdominal CT</span><span class="client">Ajou University Regional Trauma Center</span>
+              <p>A U-Net isolates muscle regions to estimate muscle mass. With only about a hundred labeled scans, I reframed the regression as a classification problem by binning the target values.</p>
+            </li>
+            <li>
+              <span class="sub-title">Skin-lesion tracking across total-body photographs</span><span class="client">Speclipse</span>
+              <p>YOLOv8 finds moles in whole-body images and LightGlue matches them across visits, keeping mismatches under 5% at about two seconds per pair.</p>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section id="experience" class="band">
+      <h2><span>Experience</span></h2>
+      <ul class="grants">
+        <li>
+          <div>
+            <h3>Artificial Intelligence Researcher</h3>
+            <p class="funder">Gnewsoft, Research Team 1<span class="term">Jun 2026 &ndash; Present</span></p>
+            <p class="project">Develop a no-code transfer-learning platform for our hyperspectral foundation models, and run foundation-model PoCs with research and industry partners. Also contribute to advancing and compressing our foundation models and to developing restoration models.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Backend Developer</h3>
+            <p class="funder">KL-Net, Infrastructure Development Team<span class="term">May 2021 &ndash; Jul 2022</span></p>
+            <p class="project">Operated and extended the logistics document-exchange servers: EDI and image bill-of-lading processing, and a cloud failover server.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="education" class="band">
+      <h2><span>Education</span></h2>
+      <ul class="grants">
+        <li>
+          <div>
+            <h3>Ajou University</h3>
+            <p class="funder">Master of Science, Artificial Intelligence<span class="term">Sep 2023 &ndash; Feb 2026</span></p>
+            <p class="project">GPA 3.94/4.5. Advisor: Prof. <a href="https://sites.google.com/view/jongbinryu" target="_blank" rel="noopener">Jongbin Ryu</a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="certifications" class="band">
+      <h2><span>Certifications</span></h2>
+      <ul class="honours">
+        <li><span class="stamp">2026</span><h3>TOEIC Speaking</h3><p>Intermediate High (140)</p></li>
+        <li><span class="stamp">2022</span><h3>SQL Developer (SQLD)</h3><p>Korea Data Agency</p></li>
+        <li><span class="stamp">2020</span><h3>Engineer Information Processing</h3><p>HRD Korea</p></li>
+        <li><span class="stamp">2019</span><h3>Industrial Engineer Information Processing</h3><p>HRD Korea</p></li>
+      </ul>
+    </section>
+
+  </div>
+  <aside class="rail">
+    <div class="portrait"><img src="assets/img/profile.jpg" alt="Dongkyu Kim" width="172" height="229"></div>
+    <h1 class="rail-name">Dongkyu Kim <span class="hangul">김동규</span></h1>
+    <p class="rail-role">Artificial Intelligence Researcher<span class="org">Gnewsoft</span></p>
+    <nav class="rail-links" aria-label="Profiles">
+      <a href="https://github.com/Kim-DKyu" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://github.com/Kim-DKyu/DLPB" target="_blank" rel="noopener">
+        <svg class="ic" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 1.4H4.3a1.4 1.4 0 0 0-1.4 1.4v10.4a1.4 1.4 0 0 0 1.4 1.4h7.4a1.4 1.4 0 0 0 1.4-1.4V5.2Z"/><path d="M9.2 1.4v3.8h3.9"/><path d="M5.6 8.6h4.8M5.6 11.2h3.2"/></svg>
+        <span>Paper code</span>
+      </a>
+    </nav>
+  </aside>
+
+</main>
+</body>
+</html>

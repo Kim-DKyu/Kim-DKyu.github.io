@@ -1,0 +1,207 @@
+/* Dongkyu Kim — personal page.
+   Layout: a sticky left rail (portrait, name, links) and a right-hand flow of sections.
+   Sections open with a heavy rule under the heading; every entry is one column with its dates inline. */
+
+:root {
+  color-scheme: light dark;
+
+  --bg:        #ffffff;
+  --bg-sunken: #f3f5f5;
+  --shell:     rgba(255, 255, 255, 0.86);
+  --ink:       #121417;
+  --ink-2:     #4b5157;
+  --ink-3:     #6c737a;
+  --rule:      #e3e7e8;
+  --rule-firm: #c3c9cb;
+
+  --accent:      #1f5f5b;
+  --accent-pure: #1f5f5b;
+  --on-accent:   #ffffff;
+  --highlight:   rgba(31, 95, 91, 0.20);
+
+  --fs-h2:    clamp(1.5rem, 2.2vw, 1.8rem);
+  --fs-lede:  clamp(1.3rem, 2vw, 1.6rem);
+  --fs-key:   1.22rem;
+  --fs-h3:    1.08rem;
+  --fs-body:  1rem;
+  --fs-small: 0.93rem;
+  --fs-meta:  0.82rem;
+  --fs-chip:  0.7rem;
+
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mono: var(--sans);
+
+  --r-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --measure: 62ch;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --stack: clamp(2.25rem, 4.5vw, 4rem);
+  --bar: 4.6rem;
+  --rail: clamp(150px, 15vw, 186px);
+  --rail-gap: clamp(3.2rem, 6.8vw, 6rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:        #101214;
+    --bg-sunken: #181b1e;
+    --shell:     rgba(16, 18, 20, 0.8);
+    --ink:       #eef1f2;
+    --ink-2:     #a9b1b6;
+    --ink-3:     #8a939a;
+    --rule:      #262b2f;
+    --rule-firm: #3a4146;
+    --accent:      #7fc7bf;
+    --accent-pure: #2a7a74;
+    --on-accent:   #ffffff;
+    --highlight:   rgba(127, 199, 191, 0.32);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+::selection { background: var(--highlight); color: var(--ink); }
+
+
+main {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--rail-gap);
+  align-items: start;
+  max-width: calc(1120px + var(--rail) + var(--rail-gap));
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter) 2.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+a:hover { text-decoration-color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+strong { font-weight: 600; }
+sup { font-size: 0.7em; line-height: 0; }
+
+/* ---- left rail ---- */
+.rail { grid-column: 1; grid-row: 1; position: sticky; top: var(--bar); padding-top: clamp(0.35rem, 1.4vw, 1rem); }
+.flow { grid-column: 2; grid-row: 1; min-width: 0; }
+.portrait { width: 100%; aspect-ratio: 3 / 4; border-radius: 4px; overflow: hidden; margin-bottom: 0.85rem; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rail-name { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.rail-name .hangul { display: block; margin-top: 0.12rem; font-size: 0.82rem; font-weight: 400; color: var(--ink-3); }
+.rail-role { margin-top: 0.3rem; font-size: var(--fs-meta); line-height: 1.45; color: var(--ink-2); }
+.rail-role .org { display: block; color: var(--ink-3); }
+.rail-links {
+  margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px solid var(--rule);
+  display: grid; gap: 0.42rem; justify-items: start; font-size: var(--fs-meta); font-weight: 500;
+}
+.rail-links a { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+.rail-links .ic { width: 14px; height: 14px; flex: none; opacity: 0.85; }
+
+/* ---- sections ---- */
+.band { padding-top: var(--stack); }
+.band:first-child { padding-top: 0.4rem; }
+.band > h2 {
+  font-size: var(--fs-h2); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15;
+  padding-bottom: 0.5rem; margin-bottom: 1.4rem; border-bottom: 1px solid var(--rule-firm);
+}
+
+.lede, .scope { font-size: 1.05rem; font-weight: 400; line-height: 1.65; letter-spacing: 0; color: var(--ink); max-width: var(--measure); }
+.scope { margin-top: 0.9rem; }
+.affil { margin-top: 1.1rem; font-size: var(--fs-small); color: var(--ink-2); max-width: var(--measure); }
+.topics-head { margin-top: 1.7rem; font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
+.topics { list-style: none; margin-top: 0.55rem; display: grid; gap: 0.3rem; }
+.topics li { position: relative; padding-left: 1rem; font-size: var(--fs-body); }
+.topics li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 0.38rem; height: 1px; background: var(--ink-3); }
+
+/* ---- publications ---- */
+.year-group { padding-block: 1.6rem; }
+.year-group:first-of-type { padding-top: 0; }
+.year-group + .year-group { border-top: 1px solid var(--rule); }
+.works { list-style: none; display: grid; gap: 1.5rem; }
+.work > div { min-width: 0; }
+.work h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.work .abstract { margin-top: 0.55rem; font-size: var(--fs-small); color: var(--ink-2); max-width: 72ch; }
+.work .byline { margin-top: 0.75rem; font-size: var(--fs-small); color: var(--ink-2); }
+.work .byline strong {
+  color: var(--ink); font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px; text-underline-offset: 0.25em;
+}
+.imprint { margin-top: 0.4rem; font-size: var(--fs-small); line-height: 1.5; }
+.imprint > * { margin-right: 0.7rem; }
+.imprint > *:last-child { margin-right: 0; }
+.imprint .where { color: var(--ink); font-weight: 500; }
+.imprint .state { color: var(--ink-3); font-style: italic; }
+
+/* ---- projects ---- */
+.docket { list-style: none; display: grid; gap: 1.1rem; max-width: 72ch; }
+.docket .subject { display: block; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+.docket .subject .term, .funder .term {
+  margin-left: 0.7rem; font-size: var(--fs-small); font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums;
+}
+.docket p { font-size: var(--fs-body); color: var(--ink-2); margin-top: 0.15rem; }
+.docket .sub { list-style: none; margin-top: 0.55rem; display: grid; gap: 0.75rem; padding-left: 1rem; border-left: 1px solid var(--rule); }
+.docket .sub .sub-title { font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
+.docket .sub .client { margin-left: 0.6rem; font-size: var(--fs-small); color: var(--ink-3); }
+.docket .sub p { margin-top: 0.15rem; }
+
+/* ---- experience / education ---- */
+.grants { list-style: none; display: grid; gap: 1.1rem; }
+.grants li { display: block; }
+.grants li > div { min-width: 0; }
+.grants h3 { font-size: 1.18rem; font-weight: 600; }
+.grants .funder { margin-top: 0.3rem; font-size: var(--fs-small); color: var(--ink-2); }
+.grants .project { margin-top: 0.3rem; font-size: var(--fs-small); font-style: italic; color: var(--ink-3); max-width: 72ch; }
+
+/* ---- certifications ---- */
+.honours { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 3rem; }
+.honours .stamp { display: block; font-size: var(--fs-small); font-weight: 500; color: var(--ink-3); margin-bottom: 0.25rem; font-variant-numeric: tabular-nums; }
+.honours h3 { font-size: 1.1rem; font-weight: 600; }
+.honours p { font-size: var(--fs-small); color: var(--ink-2); margin-top: 0.2rem; }
+
+
+/* ---- motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .rail { animation: settle 0.8s var(--ease) backwards; }
+  @keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---- narrow: rail above the flow ---- */
+@media (max-width: 860px) {
+  main { display: flex; flex-direction: column; align-items: stretch; max-width: 1120px; }
+  .rail { order: -1; }
+  .flow { min-width: 0; width: 100%; }
+  .rail {
+    position: static; display: grid; grid-template-columns: 108px minmax(0, 1fr);
+    column-gap: 1.1rem; align-items: center; padding-top: 0; padding-bottom: 1.4rem;
+  }
+  .rail .portrait { grid-row: 1 / span 3; margin-bottom: 0; }
+  .rail-name, .rail-role, .rail-links { grid-column: 2; }
+  .rail-links { grid-auto-flow: column; grid-auto-columns: max-content; justify-content: start; gap: 0 0.85rem; margin-top: 0.6rem; padding-top: 0.6rem; }
+  .band:first-child { padding-top: 0.5rem; }
+}
+@media (max-width: 700px) {
+  :root { --bar: 4rem; }
+  .rail { grid-template-columns: 92px minmax(0, 1fr); column-gap: 0.9rem; }
+  .rail-links { grid-auto-flow: row; gap: 0.4rem; }
+  .honours { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+}
+
+.nowrap { white-space: nowrap; }
